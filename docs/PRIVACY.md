@@ -1,7 +1,7 @@
-# Linewise privacy policy (draft)
+# Linewise privacy policy
 
 The source of the policy published at [linewise.dukedigital.tech/privacy](https://linewise.dukedigital.tech/privacy),
-which shows its effective date. Not yet in effect.
+which shows its effective date.
 
 ---
 

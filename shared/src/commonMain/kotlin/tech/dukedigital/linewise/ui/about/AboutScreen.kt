@@ -30,6 +30,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import tech.dukedigital.linewise.ui.help.HelpDocs
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -95,6 +97,8 @@ fun AboutScreen(version: String, onBack: () -> Unit) {
 
                 Heading(stringResource(Res.string.about_privacy_heading))
                 Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium)
+                val uri = LocalUriHandler.current
+                Link(stringResource(Res.string.about_privacy_policy)) { runCatching { uri.openUri(HelpDocs.WEBSITE + "/privacy") } }
 
                 Heading(stringResource(Res.string.about_voices_heading))
                 Text(stringResource(Res.string.about_voices), style = MaterialTheme.typography.bodyMedium)

@@ -455,6 +455,7 @@
     <string name="about_read_licence">Read the licence</string>
     <string name="about_privacy_heading">Your data</string>
     <string name="about_privacy">Your scripts, edits and progress stay on this device, unless Android backs up its apps to your Google account. Linewise has no account, no ads and no analytics. It listens for your lines on the device itself and keeps no recording of your voice. The only thing it downloads is the natural voices, from models.dukedigital.tech, which sees your device’s IP address as any website does; nothing about you or your scripts is sent.</string>
+    <string name="about_privacy_policy">Read the privacy policy</string>
     <string name="about_voices_heading">Natural voices</string>
     <string name="about_voices">The natural voices are Supertonic 3 by Supertone Inc., as packaged by the sherpa-onnx project. The model is licensed under the BigScience Open RAIL-M licence; its code and configuration under the MIT licence.</string>
     <string name="about_voices_restrictions_intro">The Open RAIL-M licence applies to everyone who uses the voices, through Linewise or otherwise. Among other things, you may not use them:</string>

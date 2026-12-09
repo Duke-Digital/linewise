@@ -7,7 +7,7 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { INDEXABLE, NAV, CONTACT_EMAIL } from '../site';
+import { INDEXABLE, NAV, CONTACT_EMAIL, GITHUB } from '../site';
 
 interface Props { title?: string; description?: string; wide?: boolean }
 const {
@@ -91,6 +91,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/licences">Licences</a></li>
           <li><a href="/contact">Contact</a></li>
+          <li><a href={GITHUB}>Source code</a></li>
         </ul>
       </nav>
       <p class="footer-legal">

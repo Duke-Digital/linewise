@@ -1,0 +1,6 @@
+The first public release.
+• Import PDF scripts (typed or scanned), plain text and Fountain screenplays.
+• Rehearse by voice: natural voices read your partners' lines and Linewise listens for yours.
+• Drive mode, Android Auto, Bluetooth headphones and voice commands.
+• Share scripts with the cast, show dates and reminders, backup and restore.
+• About now links to the full privacy policy.

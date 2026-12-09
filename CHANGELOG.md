@@ -4,6 +4,18 @@ What changed in each release of Linewise, newest first. The release workflow pub
 version as that release's notes (`tools/release/notes.sh`), and refuses to publish without one: add the section,
 commit it, then tag. Headings are `## <version>`, optionally followed by a date.
 
+## 1.0.0 (2026-12-09)
+
+The first public release. Linewise reads your scene partners' lines aloud and listens for yours, and everything
+stays on your device.
+
+- **Import** PDF scripts, typed or scanned, plain text scripts and Fountain screenplays: plays, musicals and
+  screenplays alike, with a review of anything it wasn't sure about.
+- **Rehearse** by voice: partners speak in natural voices or your device's own, and Linewise moves on when it hears
+  your line. Hints when you're stuck, weak-spot runs, hands-free commands, drive mode and Android Auto.
+- **Share with the cast**, **show dates and reminders**, and **backup and restore**, as in 0.8.0.
+- New since 0.9.0: About links to the full privacy policy, and the source code is public under the Apache License 2.0.
+
 ## 0.9.0 (2026-12-08)
 
 - **Text and Fountain scripts**: import plain `.txt` scripts and Fountain screenplays. Fountain is read exactly,

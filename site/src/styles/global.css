@@ -198,7 +198,7 @@ p { margin: 0; text-wrap: pretty; }
 a.store:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -8px rgb(0 0 0 / .45); }
 .store.soon { background: transparent; color: var(--text); border: 1px dashed color-mix(in srgb, var(--md-outline) 70%, transparent); cursor: default; }
 .store-glyph { fill: currentColor; }
-.store-glyph.izzy { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.store-glyph.izzy, .store-glyph.github { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .store.soon .store-glyph { opacity: .7; }
 .store-text { display: flex; flex-direction: column; }
 .store-kicker { font-size: .7rem; letter-spacing: .04em; opacity: .75; }

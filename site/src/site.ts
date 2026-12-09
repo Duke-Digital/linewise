@@ -1,15 +1,16 @@
 /** Site-wide settings. */
 
-/**
- * False until launch: every page says noindex and robots.txt turns crawlers away. The site sits behind
- * a login until then too. Flip to true when testers are wanted.
- */
-export const INDEXABLE = false;
+/** Whether search engines may index the site. False makes every page noindex and robots.txt turn crawlers away. */
+export const INDEXABLE = true;
+
+/** The source code and releases. */
+export const GITHUB = 'https://github.com/Duke-Digital/linewise';
 
 export const CONTACT_EMAIL = 'support@dukedigital.tech';
 
 /** Store listings. href null = not listed yet, shown as "Coming soon". */
 export const STORES = [
+  { id: 'github', label: 'GitHub', kicker: 'Download from', href: GITHUB + '/releases/latest' as string | null },
   { id: 'play', label: 'Google Play', kicker: 'Get it on', href: null as string | null },
   { id: 'apple', label: 'App Store', kicker: 'Download on the', href: null as string | null },
   { id: 'izzy', label: 'IzzyOnDroid', kicker: 'Get it on', href: null as string | null },
@@ -26,4 +27,4 @@ export const NAV = [
  * The privacy policy's effective date (ISO), set on the day it is first published (docs/PRIVACY.md).
  * Null shows the page as a draft.
  */
-export const PRIVACY_EFFECTIVE: string | null = null;
+export const PRIVACY_EFFECTIVE: string | null = '2026-12-09';

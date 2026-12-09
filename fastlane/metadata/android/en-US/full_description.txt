@@ -1,0 +1,19 @@
+<p>Linewise reads the other parts aloud and listens for yours. Import your script, pick your role, and run your scenes on the bus, in the car, or the night before you're off book. Free, with no ads and no account. Your script stays on your device.</p>
+
+<ul>
+<li><b>Reads the script you have.</b> Typed or scanned PDFs (even a photocopied libretto), plain text files and Fountain screenplays. Linewise finds the characters, cues, stage directions, songs and scenes, then shows you anything it wasn't sure about. Every line stays editable.</li>
+<li><b>Listens for your lines.</b> Say your line and Linewise moves on when it hears it. Speech recognition runs on your device, and your voice is never recorded.</li>
+<li><b>Natural scene partners.</b> Ten natural-sounding voices (an optional one-time download), cast so the characters in a scene sound different. Teach them how to say the names in your show.</li>
+<li><b>Drills that work.</b> Run the whole scene, hear only your cues, or hide your lines down to their first letters. Ask for a hint when you're stuck.</li>
+<li><b>Knows what you know.</b> See how well you know each scene and run just your weak spots.</li>
+<li><b>Made for musicals.</b> Sung and spoken lines, ensemble and group lines, and lines sung side by side.</li>
+<li><b>In the car, on a walk.</b> Keeps going with the screen off, works with Bluetooth headphones, and has a drive mode, Android Auto and voice commands.</li>
+<li><b>Shared with the cast.</b> Send your cleaned-up script to castmates as one file. When revised pages come out, see what changed and choose what to take.</li>
+<li><b>Counts down to opening.</b> Off-book and opening-night countdowns, a daily pace, calendar events and practice reminders.</li>
+<li><b>Yours to keep.</b> Back up everything to a single file and restore it on a new phone.</li>
+<li><b>Accessible.</b> Works with TalkBack, at large font sizes and in high contrast, with layouts for tablets.</li>
+</ul>
+
+<p><b>Privacy:</b> no account, no analytics, no ads and no crash reporting. The only connection Linewise makes is the optional natural-voice download, and nothing about you is sent with it. Privacy policy: https://linewise.dukedigital.tech/privacy</p>
+
+<p>The natural voices are Supertonic 3 by Supertone Inc., under the BigScience Open RAIL-M licence, whose use restrictions are listed in the app under About.</p>
