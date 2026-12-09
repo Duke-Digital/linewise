@@ -2,7 +2,7 @@ name: Release
 
 # Pushing a tag vX.Y.Z (or vX.Y.Z-beta.1 and the like) runs the tests, builds the release APK
 # and AAB signed with the release key, and publishes a GitHub release with the APK, its SHA-256 and the notes from
-# CHANGELOG.md. A tag with a hyphen is published as a pre-release. IzzyOnDroid and F-Droid's update checker follow
+# CHANGELOG.md. A tag with a hyphen is published as a pre-release. Obtainium and other update checkers follow
 # these releases. The AAB (for Google Play) is kept as a workflow artifact, not attached to the release.
 #
 # Secrets: LINEWISE_KEYSTORE_BASE64 (the .jks file, base64), LINEWISE_KEYSTORE_PASSWORD, LINEWISE_KEY_ALIAS,

@@ -11,9 +11,9 @@ export const CONTACT_EMAIL = 'support@dukedigital.tech';
 /** Store listings. href null = not listed yet, shown as "Coming soon". */
 export const STORES = [
   { id: 'github', label: 'GitHub', kicker: 'Download from', href: GITHUB + '/releases/latest' as string | null },
+  { id: 'obtainium', label: 'Obtainium', kicker: 'Get updates with', href: 'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Duke-Digital/linewise' as string | null },
   { id: 'play', label: 'Google Play', kicker: 'Get it on', href: null as string | null },
   { id: 'apple', label: 'App Store', kicker: 'Download on the', href: null as string | null },
-  { id: 'izzy', label: 'IzzyOnDroid', kicker: 'Get it on', href: null as string | null },
 ];
 
 export const NAV = [

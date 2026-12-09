@@ -10,13 +10,15 @@ Linewise reads the other parts aloud and listens for yours. Import your script, 
 on the bus, in the car, or the night before you're off book. Free, with no ads and no account. Your script stays on
 your device.
 
-<!-- Store badges: Google Play and IzzyOnDroid are not listed yet. The links are the listings' future addresses;
-     remove the "coming soon" line below once both are live. An App Store badge comes with the iOS build. -->
+<!-- Store badges: Google Play is not listed yet; its link is the listing's future address. Remove the "coming soon"
+     line below once it is live. Obtainium installs and updates from this repository's releases. An App Store badge
+     comes with the iOS build. -->
 <a href="https://play.google.com/store/apps/details?id=tech.dukedigital.linewise"><img src="docs/images/badges/play.png" height="80" alt="Get it on Google Play"></a>
-<a href="https://apt.izzysoft.de/packages/tech.dukedigital.linewise"><img src="docs/images/badges/izzy.png" height="80" alt="Get it on IzzyOnDroid"></a>
 <a href="https://github.com/Duke-Digital/linewise/releases/latest"><img src="docs/images/badges/github.png" height="80" alt="Get it on GitHub"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Duke-Digital/linewise"><img src="docs/images/badges/obtainium.png" height="80" alt="Get it on Obtainium"></a>
 
-<sub>Google Play and IzzyOnDroid listings coming soon. Until then, install the APK from the latest GitHub release.</sub>
+<sub>Google Play listing coming soon. Until then, install the APK from the latest GitHub release, or add Linewise to
+Obtainium to get updates automatically.</sub>
 
 [Website](https://linewise.dukedigital.tech) · [Docs](https://linewise.dukedigital.tech/docs) ·
 [FAQ](https://linewise.dukedigital.tech/faq) · [Privacy](https://linewise.dukedigital.tech/privacy) ·
