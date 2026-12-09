@@ -40,3 +40,17 @@ copies are the light set at full size (1080 × 2340); the site and README use bo
    forward with Next line rather than Play.
 5. Clean each capture: `python3 clean_capture.py in.png out.png` paints out the status bar and Samsung's edge-panel
    handle (Samsung phones ignore the system UI demo mode). It needs Pillow.
+
+## Feature graphic
+
+`fastlane/metadata/android/en-US/images/featureGraphic.png` (1024×500) is drawn from `feature-graphic.html`, with the
+light rehearsal screenshot. After `npm ci` in `site/`, render it with headless Chrome or Chromium:
+
+```sh
+chrome --headless --hide-scrollbars --force-device-scale-factor=1 --allow-file-access-from-files \
+  --window-size=1024,500 --virtual-time-budget=3000 \
+  --screenshot=fastlane/metadata/android/en-US/images/featureGraphic.png \
+  "file://$PWD/tools/screenshots/feature-graphic.html"
+```
+
+The store icon (`images/icon.png`, 512×512) is the launcher icon's shapes on a full square: the stores round it.
