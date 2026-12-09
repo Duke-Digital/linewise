@@ -1,0 +1,39 @@
+---
+// A drawn rehearsal screen (not a screenshot): a partner's cue, then the user's line filling in word by word
+// as voice detection hears it. The scene is invented for the site; the real screenshots are in Screenshots.astro.
+import Icon from './Icon.astro';
+const mine = "Then Water Street can wait five more minutes. I brought the oil, didn’t I?".split(' ');
+---
+<figure class="phone" aria-label="The Linewise rehearsal screen, running lines: a partner speaks, then Linewise listens for your line.">
+  <div class="phone-screen" aria-hidden="true">
+    <div class="phone-bar">
+      <span class="phone-title">The Lamplighter</span>
+      <span class="phone-chip">Act 1, Scene 3</span>
+    </div>
+    <div class="phone-script">
+      <p class="ps-heading">Act One · Scene 3</p>
+      <p class="ps-direction">The lamp shop. Rain against the window. NORA counts wicks.</p>
+      <div class="ps-line partner">
+        <span class="ps-cue">Nora</span>
+        <p>You’re late. The whole of Water Street has been dark since six.</p>
+      </div>
+      <div class="ps-line mine">
+        <span class="ps-cue">Theo <span class="ps-you">You</span></span>
+        <p>{mine.map((w) => <span class="w">{w} </span>)}</p>
+      </div>
+      <div class="ps-line partner dim">
+        <span class="ps-cue">Nora</span>
+        <p>You brought half of it.</p>
+      </div>
+      <p class="ps-direction">She holds out the can. He doesn’t take it.</p>
+    </div>
+    <div class="phone-controls">
+      <span class="phone-listen"><Icon name="mic" size={16} /> Listening… say your line</span>
+      <span class="phone-buttons">
+        <Icon name="skip_previous" size={22} />
+        <span class="phone-play"><Icon name="pause" size={26} /></span>
+        <Icon name="skip_next" size={22} />
+      </span>
+    </div>
+  </div>
+</figure>

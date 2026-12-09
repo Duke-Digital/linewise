@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files handed to other apps, read-only and per grant: share packages and script covers for Android
+     Auto's lists. Only these cache folders are ever exposed. -->
+<paths>
+    <cache-path name="packages" path="packages/" />
+    <cache-path name="car-art" path="car-art/" />
+</paths>

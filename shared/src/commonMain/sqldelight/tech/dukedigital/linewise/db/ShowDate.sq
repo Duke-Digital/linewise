@@ -1,0 +1,21 @@
+-- Show dates: the off-book date, opening night and closing for a script, each a calendar day
+-- counted from 1970-01-01. Shared in packages with the script; a package update never replaces one without asking.
+
+CREATE TABLE show_date (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,              -- ShowDateKind name: OFF_BOOK, OPENING, CLOSING
+    day INTEGER NOT NULL,
+    PRIMARY KEY (script_id, kind)
+);
+
+selectForScript:
+SELECT kind, day FROM show_date WHERE script_id = ?;
+
+selectAll:
+SELECT script_id, kind, day FROM show_date;
+
+upsert:
+INSERT OR REPLACE INTO show_date(script_id, kind, day) VALUES (?, ?, ?);
+
+delete:
+DELETE FROM show_date WHERE script_id = ? AND kind = ?;

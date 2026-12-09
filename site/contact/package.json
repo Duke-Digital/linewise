@@ -1,0 +1,10 @@
+{
+  "name": "linewise-contact",
+  "private": true,
+  "type": "module",
+  "description": "The contact form handler for linewise.dukedigital.tech: emails each message to support. No logging, no storage.",
+  "main": "server.mjs",
+  "dependencies": {
+    "nodemailer": "10.6.3"
+  }
+}

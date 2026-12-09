@@ -1,0 +1,54 @@
+name: Import problem
+description: A script didn't import the way it's printed.
+labels: [importer]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please don't attach the script.** Most scripts are copyrighted. Describe how it is printed instead, or type
+        out a few lines with the words changed but the layout kept.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of file
+      options:
+        - PDF with selectable text
+        - Scanned PDF
+        - Plain text (.txt)
+        - Fountain (.fountain)
+    validations:
+      required: true
+  - type: dropdown
+    id: genre
+    attributes:
+      label: What kind of script
+      options:
+        - Play
+        - Musical
+        - Screenplay
+        - Other
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What went wrong
+      description: For example, lines given to the wrong character, directions read as speech, or a character missing.
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: How the script is printed
+      description: Where character names sit (above the line, before it, indented), how directions look, anything unusual.
+      placeholder: |
+        Names are in capitals on their own line, centred. Directions are in brackets and italics.
+
+        Example, with the words changed:
+            ANNA
+        (crossing to the window) I said I'd be back by ten.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Linewise version
+      description: Settings → About.

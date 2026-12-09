@@ -1,0 +1,3 @@
+-- Schema 16: a picture the user chose for a script's cover (asked 2026-12-02). Null keeps the generated cover; otherwise
+-- the time it was chosen, which names the kept file (covers/<script id>-<stamp>.jpg on Android). Never shared in packages.
+ALTER TABLE script ADD COLUMN cover_stamp INTEGER;

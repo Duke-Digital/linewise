@@ -1,0 +1,14 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { privacyPolicy } from '../lib/markdown';
+import { PRIVACY_EFFECTIVE } from '../site';
+
+const { html } = privacyPolicy();
+const effective = PRIVACY_EFFECTIVE
+  ? new Date(PRIVACY_EFFECTIVE + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  : null;
+---
+<Prose title="Privacy policy" kicker="Linewise">
+  <p class="meta">{effective ? `Effective ${effective}.` : 'Draft: not yet in effect.'}</p>
+  <Fragment set:html={html} />
+</Prose>

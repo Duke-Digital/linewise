@@ -1,0 +1,9 @@
+-- Knowledge tracker: one row per attempt at one of the user's lines.
+CREATE TABLE line_attempt (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    item_id TEXT NOT NULL,
+    at INTEGER NOT NULL,
+    outcome TEXT NOT NULL
+);
+
+CREATE INDEX line_attempt_item ON line_attempt(script_id, item_id, at);

@@ -1,0 +1,9 @@
+-- Named groups of characters, first used for "Change to…" a set of characters.
+CREATE TABLE script_group (
+    id TEXT NOT NULL PRIMARY KEY,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    payload TEXT NOT NULL
+);
+
+CREATE INDEX script_group_script ON script_group(script_id, position);

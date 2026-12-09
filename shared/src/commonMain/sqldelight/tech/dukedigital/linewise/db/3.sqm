@@ -1,0 +1,6 @@
+-- Cast screen: per-character highlight choice, voice, speed and pitch.
+-- highlight is NULL until the user chooses, which means "highlight if I play this character".
+ALTER TABLE script_character ADD COLUMN highlight INTEGER;
+ALTER TABLE script_character ADD COLUMN voice_id TEXT;
+ALTER TABLE script_character ADD COLUMN speed_offset REAL NOT NULL DEFAULT 0;
+ALTER TABLE script_character ADD COLUMN pitch_offset REAL NOT NULL DEFAULT 0;

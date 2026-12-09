@@ -1,0 +1,30 @@
+-- Undo history for each script (the undo stack survives app restarts).
+-- Rows are kept in order; undone rows are the redo stack and are dropped when a new edit is made.
+CREATE TABLE edit_log (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    seq INTEGER NOT NULL,
+    payload TEXT NOT NULL,          -- JSON of tech.dukedigital.linewise.edit.Edit
+    undone INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (script_id, seq)
+);
+
+selectLog:
+SELECT * FROM edit_log WHERE script_id = ? ORDER BY seq;
+
+insertLog:
+INSERT INTO edit_log(script_id, seq, payload, undone) VALUES (?, ?, ?, 0);
+
+setUndone:
+UPDATE edit_log SET undone = ? WHERE script_id = ? AND seq = ?;
+
+dropRedo:
+DELETE FROM edit_log WHERE script_id = ? AND undone = 1;
+
+trimOldest:
+DELETE FROM edit_log WHERE script_id = ? AND seq < ?;
+
+-- Applied re-imports, newest first. A re-import's payload holds the whole script twice, so only the newest few are
+-- kept (see ScriptSession.KEEP_REIMPORTS). Edit is serialized with its kind first: {"kind":"REIMPORT",...
+-- (ScriptSessionTest.reimportPayloadStartsWithItsKind checks this).
+reimportSeqs:
+SELECT seq FROM edit_log WHERE script_id = ? AND undone = 0 AND payload LIKE '{"kind":"REIMPORT"%' ORDER BY seq DESC;

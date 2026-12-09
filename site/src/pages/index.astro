@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PhoneDemo from '../components/PhoneDemo.astro';
+import Screenshots from '../components/Screenshots.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+
+const features = [
+  { icon: 'upload_file', title: 'Reads the script you have', text: 'Import a PDF, even a photocopied libretto. Linewise finds the characters, cues, stage directions, songs and scenes, then shows you anything it wasn’t sure about.' },
+  { icon: 'mic', title: 'Listens for your lines', text: 'Say your line and Linewise moves on when it hears it. A dropped “the” doesn’t count against you, and the speech recognition runs on your device.' },
+  { icon: 'record_voice_over', title: 'Natural scene partners', text: 'Ten natural-sounding voices, cast automatically so that characters in a scene sound different. Teach them how to say the names in your show.' },
+  { icon: 'visibility_off', title: 'Drills that work', text: 'Run the whole scene, hear only your cues, or hide your lines down to first letters. If you get stuck, ask for a hint.' },
+  { icon: 'trending_up', title: 'Knows what you know', text: 'Every line you say is tracked, so you can see how well you know each scene and run just your weak spots.' },
+  { icon: 'groups', title: 'Made for musicals', text: 'Sung and spoken lines, ensemble and group lines, and lines sung side by side are all handled, along with the rest of a real libretto.' },
+  { icon: 'directions_car', title: 'In the car, on a walk', text: 'Keeps going with the screen off, works with headphones, has a large-button drive mode and supports Android Auto. Voice commands work when your hands are busy.' },
+  { icon: 'share', title: 'Shared with the cast', text: 'Send your cleaned-up script to castmates in one file. When revised pages come out, see exactly what changed.' },
+  { icon: 'event', title: 'Counts down to opening', text: 'Set your off-book and opening dates, add them to your calendar, and get a gentle reminder on days you haven’t practised.' },
+] as const;
+
+const faqs = [
+  { q: 'Is it really free?', a: 'Yes. Linewise has no ads, no subscription and no in-app purchases. It’s open source under the Apache License 2.0.' },
+  { q: 'Does my script get uploaded anywhere?', a: 'No. Importing, voices and speech recognition all happen on your device. Linewise only connects to the internet if you choose to download the natural voices.' },
+  { q: 'What kinds of scripts work?', a: 'PDF scripts (plays, musical librettos and scanned photocopies), plain text files and Fountain screenplays. Scans take longer to read and may need more checking, and Linewise shows you what to check.' },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="kicker">For actors in community theatre</p>
+        <h1>Run lines with a scene partner who’s <em>always free.</em></h1>
+        <p class="lede">
+          Linewise reads the other parts aloud and listens for yours. Import your script, pick your role, and
+          run your scenes on the bus, in the car, or the night before you’re off book.
+        </p>
+        <div class="hero-actions">
+          <StoreButtons />
+        </div>
+        <ul class="hero-note" role="list">
+          <li><Icon name="check_circle" size={18} /> Free, no ads</li>
+          <li><Icon name="check_circle" size={18} /> No account</li>
+          <li><Icon name="check_circle" size={18} /> Nothing leaves your device</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <PhoneDemo />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how">From a PDF to running your scene.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Import your script</h3>
+          <p>Open the PDF your director sent, typed or scanned. Linewise reads it page by page, on your device.</p>
+        </li>
+        <li>
+          <h3>Check who says what</h3>
+          <p>A short review lists anything it wasn’t sure about. Fix a cue with a tap, and every line stays editable later.</p>
+        </li>
+        <li>
+          <h3>Run your lines</h3>
+          <p>Choose your part and a scene. Your partners speak, Linewise waits for you, and you go again until it sticks.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="see">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">See it</p>
+        <h2 id="see">The real app, running a real libretto.</h2>
+        <p>Screenshots from an Android phone, using <em>The Pirates of Penzance</em>.</p>
+      </div>
+      <Screenshots />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="container features">
+      <div class="section-head">
+        <p class="kicker">What it does</p>
+        <h2 id="features">Everything a rehearsal partner would do, and a bit more.</h2>
+        <p>Made for actors who learn lines in the gaps between work, school and family.</p>
+        <p><a class="text-link" href="/docs">Read the docs <Icon name="arrow_forward" size={18} /></a></p>
+      </div>
+      <ul class="feature-list" role="list">
+        {features.map((f) => (
+          <li>
+            <Icon name={f.icon} size={26} />
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="privacy">
+    <div class="container">
+      <div class="privacy-band">
+        <p class="kicker">Privacy</p>
+        <h2 id="privacy">Your script stays <em>on your device.</em></h2>
+        <ul class="privacy-facts" role="list">
+          <li><strong>No account</strong>No sign-up, email address or password.</li>
+          <li><strong>No tracking</strong>No analytics, ads or crash reporting. Not in the app and not on this site.</li>
+          <li><strong>On-device voice</strong>Your voice is understood on the device and never recorded.</li>
+          <li><strong>One download</strong>The optional natural voices, from our own server. Nothing about you is sent.</li>
+        </ul>
+        <a class="text-link" href="/privacy">Read the privacy policy <Icon name="arrow_forward" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq">
+    <div class="container faq-teaser">
+      <div class="section-head">
+        <p class="kicker">Questions</p>
+        <h2 id="faq">Before you ask.</h2>
+        <p><a class="text-link" href="/faq">All questions <Icon name="arrow_forward" size={18} /></a></p>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <div class="answer"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container cta" aria-labelledby="get">
+    <h2 id="get">Off book by opening night.</h2>
+    <StoreButtons />
+  </section>
+</Base>

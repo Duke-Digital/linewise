@@ -1,0 +1,147 @@
+-- Script content from an import. Items are stored as JSON payloads of the shared
+-- model, ordered by a fractional position so inserts and moves never renumber other rows.
+
+-- IDs are unique within a script only (schema 13): a shared package keeps its IDs, so two copies of a script can be
+-- on one phone.
+CREATE TABLE script_character (
+    id TEXT NOT NULL,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    aliases TEXT NOT NULL,          -- JSON array of strings
+    description TEXT,
+    color INTEGER,                  -- ARGB
+    status TEXT NOT NULL,           -- CharacterStatus name
+    is_mine INTEGER NOT NULL DEFAULT 0,
+    highlight INTEGER,              -- NULL: highlight when is_mine; otherwise the user's choice
+    voice_id TEXT,                  -- natural voice; NULL: assigned automatically
+    speed_offset REAL NOT NULL DEFAULT 0,
+    pitch_offset REAL NOT NULL DEFAULT 0,
+    phone_voice_id TEXT,            -- the phone's own voice; NULL: assigned automatically
+    gender TEXT,                    -- Gender name the user stated; NULL: from the script, if it says
+    PRIMARY KEY (script_id, id)
+);
+
+CREATE INDEX script_character_script ON script_character(script_id, position);
+
+CREATE TABLE item (
+    id TEXT NOT NULL,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position REAL NOT NULL,
+    type TEXT NOT NULL,             -- line, direction, heading, parallel, unclassified
+    payload TEXT NOT NULL,          -- JSON of tech.dukedigital.linewise.model.Item
+    PRIMARY KEY (script_id, id)
+);
+
+CREATE INDEX item_script ON item(script_id, position);
+
+CREATE TABLE info_block (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    kind TEXT NOT NULL,
+    title TEXT,
+    body TEXT NOT NULL,
+    pages TEXT NOT NULL,            -- JSON array of 1-based file pages
+    PRIMARY KEY (script_id, position)
+);
+
+CREATE TABLE review_entry (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    payload TEXT NOT NULL,          -- JSON of tech.dukedigital.linewise.importer.ReviewEntry
+    resolved INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (script_id, position)
+);
+
+selectCharacters:
+SELECT * FROM script_character WHERE script_id = ? ORDER BY position;
+
+insertItem:
+INSERT INTO item(id, script_id, position, type, payload) VALUES (?, ?, ?, ?, ?);
+
+selectItems:
+SELECT * FROM item WHERE script_id = ? ORDER BY position;
+
+insertInfoBlock:
+INSERT INTO info_block(script_id, position, kind, title, body, pages) VALUES (?, ?, ?, ?, ?, ?);
+
+selectInfoBlocks:
+SELECT * FROM info_block WHERE script_id = ? ORDER BY position;
+
+insertReviewEntry:
+INSERT INTO review_entry(script_id, position, payload, resolved) VALUES (?, ?, ?, 0);
+
+selectReviewEntries:
+SELECT * FROM review_entry WHERE script_id = ? ORDER BY position;
+
+selectLibrary:
+SELECT s.*,
+    (SELECT count(*) FROM script_character c WHERE c.script_id = s.id) AS character_count,
+    -- Lines inside side-by-side blocks count too: every line's JSON has exactly one "speaker" key.
+    (SELECT coalesce(sum((length(i.payload) - length(replace(i.payload, '"speaker":', ''))) / 10), 0)
+        FROM item i WHERE i.script_id = s.id AND i.type IN ('line', 'parallel')) AS line_count,
+    (SELECT count(*) FROM review_entry r WHERE r.script_id = s.id AND r.resolved = 0) AS review_count
+FROM script s
+WHERE s.archived = 0
+ORDER BY s.pinned DESC, s.updated_at DESC;
+
+-- Every script's character names, for library search.
+selectCastNames:
+SELECT script_id, name FROM script_character ORDER BY script_id, position;
+
+selectArchivedLibrary:
+SELECT s.*,
+    (SELECT count(*) FROM script_character c WHERE c.script_id = s.id) AS character_count,
+    -- Lines inside side-by-side blocks count too: every line's JSON has exactly one "speaker" key.
+    (SELECT coalesce(sum((length(i.payload) - length(replace(i.payload, '"speaker":', ''))) / 10), 0)
+        FROM item i WHERE i.script_id = s.id AND i.type IN ('line', 'parallel')) AS line_count,
+    (SELECT count(*) FROM review_entry r WHERE r.script_id = s.id AND r.resolved = 0) AS review_count
+FROM script s
+WHERE s.archived = 1
+ORDER BY s.updated_at DESC;
+
+upsertItem:
+INSERT OR REPLACE INTO item(id, script_id, position, type, payload) VALUES (?, ?, ?, ?, ?);
+
+deleteItem:
+DELETE FROM item WHERE script_id = ? AND id = ?;
+
+upsertCharacter:
+INSERT OR REPLACE INTO script_character(id, script_id, position, name, aliases, description, color, status, is_mine, highlight, voice_id, speed_offset, pitch_offset, phone_voice_id, gender)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteCharacter:
+DELETE FROM script_character WHERE script_id = ? AND id = ?;
+
+touchScript:
+UPDATE script SET updated_at = ? WHERE id = ?;
+
+-- resolved: 0 open, 1 closed by an edit (can reopen on undo), 2 dismissed by the user.
+setReviewResolved:
+UPDATE review_entry SET resolved = ? WHERE script_id = ? AND position = ?;
+
+deleteReviewEntries:
+DELETE FROM review_entry WHERE script_id = ?;
+
+deleteInfoBlocks:
+DELETE FROM info_block WHERE script_id = ?;
+
+-- Named groups of characters, one JSON payload of tech.dukedigital.linewise.model.Group each.
+CREATE TABLE script_group (
+    id TEXT NOT NULL,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    payload TEXT NOT NULL,
+    PRIMARY KEY (script_id, id)
+);
+
+CREATE INDEX script_group_script ON script_group(script_id, position);
+
+selectGroups:
+SELECT * FROM script_group WHERE script_id = ? ORDER BY position;
+
+upsertGroup:
+INSERT OR REPLACE INTO script_group(id, script_id, position, payload) VALUES (?, ?, ?, ?);
+
+deleteGroup:
+DELETE FROM script_group WHERE script_id = ? AND id = ?;

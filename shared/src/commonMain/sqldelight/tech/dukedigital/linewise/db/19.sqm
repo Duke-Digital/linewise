@@ -1,0 +1,2 @@
+-- Schema 20: which part of a cover picture shows (2026-12-05).
+ALTER TABLE script ADD COLUMN cover_crop TEXT;

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The internet is used for one thing only: downloading the voice model when the user asks.
+  AndroidModelHttp is the only network code, HTTPS to allow-listed hosts only, and the network security
+  configuration refuses plain HTTP. ML Kit's usage logging stays disabled below. Do not add permissions without
+  updating the privacy policy (docs/PRIVACY.md).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only to warn before a large download on mobile data. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Rehearsal keeps playing with the screen off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Imports keep running in the background, with a progress notification. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Practice reminders: alarms are lost on restart, so they are set again after one. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Voice detection: heard on the device by the bundled model; audio is never
+         sent. Release builds never store it; debug builds keep recent turns on the device for testing.
+         Asked for only when the user first turns it on. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Putting the phone in call mode for a Bluetooth headset's microphone (AudioManager.setMode). Without it the
+         mode change is refused, while the route still switches (seen on the S24 Ultra, 2026-12-01). -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Listening with the screen off: the rehearsal service adds the microphone type when the mic is granted. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- Android 11+ hides other apps unless declared: needed to find text-to-speech engines. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- "Add to calendar": whether a calendar app can take a new event. -->
+        <intent>
+            <action android:name="android.intent.action.INSERT" />
+            <data android:mimeType="vnd.android.cursor.dir/event" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".LinewiseApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:localeConfig="@xml/locales_config"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+       
+        android:theme="@style/Theme.Linewise">
+        <!-- Compose re-lays out on rotation and resizing (split screen, tablets) by itself, so the activity is not
+             recreated: the user stays on the screen they were on, with their selection, scroll and open sheets. A keyboard
+             or remote connecting or going (keyboard, navigation) changes nothing on screen either; without them a
+             Bluetooth keyboard on the Tab A sent the app back to the library (2026-12-05). -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- "Play Cinderella on Linewise" to the phone's assistant; in the car it reaches the
+                 rehearsal service's session instead. -->
+            <intent-filter>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- Share packages: opened from Files, Drive or a chat app, or shared to Linewise. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/vnd.dukedigital.linewise" />
+            </intent-filter>
+            <!-- Many apps do not know the type and pass the file as plain bytes or a zip: match on the .linewise name. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/zip" />
+                <data android:pathPattern=".*\\.linewise" />
+                <data android:pathPattern=".*\\..*\\.linewise" />
+                <data android:pathPattern=".*\\..*\\..*\\.linewise" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.dukedigital.linewise" />
+            </intent-filter>
+            <!-- Fountain scripts opened from Files or Drive are imported. Few apps know Fountain's type, so
+                 the .fountain name is matched too, where the app passes one. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="text/x-fountain" />
+                <data android:mimeType="text/fountain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="text/plain" />
+                <data android:pathPattern=".*\\.fountain" />
+                <data android:pathPattern=".*\\..*\\.fountain" />
+            </intent-filter>
+            <!-- A file manager that knows no Fountain type may send none, and a request without a type only matches a
+                 filter without one: the name alone, then. Samsung My Files sends an empty type and a media-store
+                 address with no name, which only "*/*" filters match; we chose not to put Linewise in every
+                 Open with sheet for that. Import script works there. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:pathPattern=".*\\.fountain" />
+                <data android:pathPattern=".*\\..*\\.fountain" />
+            </intent-filter>
+        </activity>
+        <!-- Share packages: another app reads a package Linewise just made, with a one-time grant. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.packages"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/share_paths" />
+        </provider>
+        <service
+            android:name=".RehearsalService"
+            tools:ignore="ExportedService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback|microphone">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+                <!-- Android Auto browses and plays rehearsals. -->
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+        <!-- Practice reminders: a reminder's alarm, sent only by this app's own AlarmManager entry. -->
+        <receiver android:name=".ReminderReceiver" android:exported="false" />
+        <!-- Sets every reminder's alarm again after a restart, an update, or a change of clock or time zone. -->
+        <receiver android:name=".ReminderRescheduleReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- Listed in Android Auto as a media app. -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+        <service
+            android:name=".ImportService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".ModelDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".MakeAheadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- No telemetry. ML Kit logs usage ("FIREBASE_ML_SDK" events) through Google's
+             data-transport library, which finds its upload backend from this service's metadata. Without it the
+             backend is "not registered" and every event is dropped before it is stored or scheduled; the upload
+             job and alarm are removed too. Background failures are caught by the library's own executor, so OCR
+             is unaffected. Must stay removed now that the app has the INTERNET permission. -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            tools:node="remove" />
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            tools:node="remove" />
+    </application>
+</manifest>

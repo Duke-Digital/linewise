@@ -1,0 +1,21 @@
+-- Practice days (optional): how many of the user's lines they ran on each day
+-- (days since 1970-01-01 in the device's time zone), per script, by voice or timer. Kept on the device only.
+
+CREATE TABLE practice_day (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    day INTEGER NOT NULL,
+    lines INTEGER NOT NULL,
+    PRIMARY KEY (script_id, day)
+);
+
+startDay:
+INSERT OR IGNORE INTO practice_day(script_id, day, lines) VALUES (?, ?, 0);
+
+addLine:
+UPDATE practice_day SET lines = lines + 1 WHERE script_id = ? AND day = ?;
+
+selectSince:
+SELECT day, lines FROM practice_day WHERE script_id = ? AND day >= ? ORDER BY day;
+
+deleteForScript:
+DELETE FROM practice_day WHERE script_id = ?;

@@ -1,0 +1,12 @@
+---
+// The app icon, "L as margin" (androidApp/src/main/res/drawable/ic_launcher_foreground.xml), cropped to its
+// safe circle: the L's stem is a page margin, its foot a line of text, the lower inside line highlighted.
+interface Props { size?: number; class?: string }
+const { size = 32, class: cls } = Astro.props;
+---
+<svg class:list={['logo', cls]} viewBox="21 21 66 66" width={size} height={size} aria-hidden="true" focusable="false">
+  <rect x="21" y="21" width="66" height="66" rx="18" fill="var(--curtain)" />
+  <path fill="#fff" d="M36,30a4,4 0,0 1,8 0v38h30a4,4 0,0 1,0 8H40a4,4 0,0 1,-4 -4z" />
+  <path fill="#fff" fill-opacity=".6" d="M52.5,44h17a2.5,2.5 0,0 1,0 5h-17a2.5,2.5 0,0 1,0 -5z" />
+  <path fill="var(--spotlight)" d="M52.5,55h11a2.5,2.5 0,0 1,0 5h-11a2.5,2.5 0,0 1,0 -5z" />
+</svg>

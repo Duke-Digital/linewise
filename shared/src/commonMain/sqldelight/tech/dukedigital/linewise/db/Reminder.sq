@@ -1,0 +1,33 @@
+-- Practice reminders: days of the week, a time, and what to rehearse. Kept on this phone only:
+-- never shared in packages.
+
+CREATE TABLE reminder (
+    id TEXT NOT NULL PRIMARY KEY,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    days INTEGER NOT NULL,           -- bit 0 Monday ... bit 6 Sunday
+    minute INTEGER NOT NULL,         -- minutes after midnight, phone's local time
+    scope TEXT NOT NULL,             -- RehearsalScope as JSON
+    label TEXT,                      -- the scope's name when chosen ("Act 2"); null: the whole script
+    until_day INTEGER,               -- last day it runs (days since 1970-01-01); null: no end
+    enabled INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE INDEX reminder_script ON reminder(script_id);
+
+selectAll:
+SELECT * FROM reminder;
+
+selectForScript:
+SELECT * FROM reminder WHERE script_id = ? ORDER BY minute, id;
+
+selectById:
+SELECT * FROM reminder WHERE id = ?;
+
+upsert:
+INSERT OR REPLACE INTO reminder(id, script_id, days, minute, scope, label, until_day, enabled) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+setEnabled:
+UPDATE reminder SET enabled = ? WHERE id = ?;
+
+delete:
+DELETE FROM reminder WHERE id = ?;

@@ -1,0 +1,25 @@
+---
+// Real phone screenshots (Galaxy S24 Ultra, curtain-red accent), in light and dark: the pair that matches the page's
+// theme is shown. The scripts are public domain (Gilbert and Sullivan, Shakespeare, Wilde); the Pirates cover is an
+// 1880 A.S. Seer poster. How they were made: tools/screenshots/README.md.
+const shots = [
+  { id: 'library', alt: 'The library: three scripts, one with a poster as its cover and an off-book countdown.', caption: 'Your scripts, with cover pictures and a countdown to off book.' },
+  { id: 'reader', alt: 'The reader: Frederic’s lines in The Pirates of Penzance highlighted as yours.', caption: 'Your lines stand out through the whole script.' },
+  { id: 'rehearse', alt: 'A rehearsal: the partner’s line, then your line hidden down to its first letters.', caption: 'Partners speak, then Linewise waits for your line.' },
+  { id: 'drive', alt: 'Drive mode: large Play, Back, Again and Next buttons and a voice-detection switch.', caption: 'Drive mode: big buttons and hands-free listening.' },
+  { id: 'cast', alt: 'The cast screen: each character’s colour, line count and highlight switch.', caption: 'A colour and a voice for every character.' },
+] as const;
+---
+<ul class="shots" role="list">
+  {shots.map((s) => (
+    <li>
+      <figure>
+        <div class="shot-frame">
+          <img class="only-light" src={`/screenshots/${s.id}-light.png`} alt={s.alt} width="540" height="1170" loading="lazy" decoding="async" />
+          <img class="only-dark" src={`/screenshots/${s.id}-dark.png`} alt={s.alt} width="540" height="1170" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>{s.caption}</figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>

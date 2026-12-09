@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Docs" description="How to use Linewise: importing scripts, rehearsing, voices, sharing and more.">
+  <div class="container page-head">
+    <p class="kicker">Docs</p>
+    <h1>How to use Linewise</h1>
+    <p class="lede">Start with <a href="/docs/getting-started">Getting started</a>. The other pages cover each part of the app in more depth.</p>
+  </div>
+  <div class="container">
+    <ol class="doc-index" role="list">
+      {docs.map((d) => (
+        <li>
+          <a href={`/docs/${d.id}`}>
+            <strong>{d.data.title}</strong>
+            <span>{d.data.description}</span>
+            <Icon name="chevron_right" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

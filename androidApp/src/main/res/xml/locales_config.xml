@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app languages offered in Android's per-app language setting (Settings > Apps > Linewise > Language).
+     One entry per translation in shared/src/commonMain/composeResources/values-<tag>; LocalesConfigTest keeps them
+     in step. English is the untranslated default. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+</locale-config>

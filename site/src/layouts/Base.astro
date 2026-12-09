@@ -1,0 +1,103 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '../styles/colors.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { INDEXABLE, NAV, CONTACT_EMAIL } from '../site';
+
+interface Props { title?: string; description?: string; wide?: boolean }
+const {
+  title,
+  description = 'Linewise reads your scene partners’ lines aloud and listens for yours. Free, with no account, and nothing leaves your device.',
+} = Astro.props;
+const fullTitle = title ? `${title} · Linewise` : 'Linewise: learn your lines';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(path, Astro.site).href;
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#fff8f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a1111" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Linewise" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Sets the saved theme before first paint, so the page never flashes the wrong one. -->
+  <script is:inline src="/js/theme-init.js"></script>
+  <script is:inline src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Linewise home">
+        <Logo size={30} />
+        <span class="brand-name">Linewise</span>
+      </a>
+      <nav class="site-nav" aria-label="Main" data-nav>
+        <ul role="list">
+          {NAV.map((item) => (
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <ThemeToggle />
+      <button class="nav-button" type="button" aria-expanded="false" aria-controls="mobile-nav" data-nav-button>
+        <Icon name="menu" class="when-closed" />
+        <Icon name="close" class="when-open" />
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+      <ul role="list" class="container">
+        {NAV.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/"><Logo size={26} /><span class="brand-name">Linewise</span></a>
+        <p>Free, on-device rehearsal for community theatre.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul role="list" class="footer-links">
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/licences">Licences</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="footer-legal">
+        <span>© 2026 <a href="https://dukedigital.tech">Duke Digital</a>. Linewise is free software under the Apache License 2.0.</span>
+        <span class="footer-mail">Questions? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></span>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

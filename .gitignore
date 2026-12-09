@@ -1,0 +1,27 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+# Fixtures and their word-box dumps contain licensed script text. They live outside the repo.
+fixtures-local/
+
+# Tool state written into the working directory
+.local/
+
+# Copied from site/src/content by the syncHelpDocs task
+shared/src/commonMain/composeResources/files/help/
+
+# Private project notes (spec, decisions, to-do, server setup): a separate private repository, cloned here.
+notes/
+# Editor and assistant settings, and local secrets.
+.vscode/
+.claude/
+*.env

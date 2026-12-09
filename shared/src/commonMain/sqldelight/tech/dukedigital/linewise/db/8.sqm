@@ -1,0 +1,2 @@
+-- What voice detection heard on each attempt, shown with weak spots. Kept on the device only.
+ALTER TABLE line_attempt ADD COLUMN heard TEXT;

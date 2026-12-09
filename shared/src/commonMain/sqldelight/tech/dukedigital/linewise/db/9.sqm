@@ -1,0 +1,7 @@
+-- Per-script pronunciation list for the natural voices: a word as written and how to say it.
+CREATE TABLE pronunciation (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    word TEXT NOT NULL COLLATE NOCASE,
+    respelling TEXT NOT NULL,
+    PRIMARY KEY (script_id, word)
+);

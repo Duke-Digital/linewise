@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL } from '../site';
+
+import { marked } from 'marked';
+import source from '../content/faq.md?raw';
+
+// The FAQ lives in Markdown so the app can bundle the same text for its Help screen (2026-12-05):
+// "## " starts a group, "### " a question, and everything up to the next heading is its answer.
+const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
+const groups: { title: string; items: [string, string][] }[] = [];
+for (const block of body.split(/^## /m).slice(1)) {
+  const [title, ...rest] = block.split('\n');
+  const items = rest.join('\n').split(/^### /m).slice(1).map((q): [string, string] => {
+    const [question, ...answer] = q.split('\n');
+    return [question.trim(), marked.parse(answer.join('\n').trim(), { async: false }) as string];
+  });
+  groups.push({ title: title.trim(), items });
+}
+---
+<Base title="FAQ" description="Common questions about Linewise: scripts, rehearsing, voices and privacy.">
+  <div class="container page-head">
+    <p class="kicker">FAQ</p>
+    <h1>Frequently asked questions</h1>
+    <p class="lede">Something not covered here? <a href="/contact">Send us a message</a> or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+  <div class="container">
+    <div class="prose-width">
+      {groups.map((g) => (
+        <section class="faq-group">
+          <h2>{g.title}</h2>
+          <div class="faq">
+            {g.items.map(([q, a]) => (
+              <details>
+                <summary>{q}</summary>
+                <div class="answer" set:html={a} />
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

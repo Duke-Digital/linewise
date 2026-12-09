@@ -1,0 +1,39 @@
+-- User-defined sections: a named range of items, independent of acts and scenes. A section
+-- may span scenes and overlap others. Ends are item IDs; the items' positions at the time are kept too, so a
+-- section still resolves when an end item is later deleted.
+
+CREATE TABLE section (
+    id TEXT NOT NULL,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    start_item TEXT NOT NULL,
+    end_item TEXT NOT NULL,
+    start_position REAL NOT NULL,
+    end_position REAL NOT NULL,
+    PRIMARY KEY (script_id, id)
+);
+
+CREATE INDEX section_script ON section(script_id, position);
+
+selectSections:
+SELECT * FROM section WHERE script_id = ? ORDER BY position;
+
+selectAll:
+SELECT * FROM section;
+
+nextPosition:
+SELECT COALESCE(MAX(position), -1) + 1 FROM section WHERE script_id = ?;
+
+insertSection:
+INSERT OR REPLACE INTO section(id, script_id, position, name, start_item, end_item, start_position, end_position)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+renameSection:
+UPDATE section SET name = ? WHERE script_id = ? AND id = ?;
+
+setBounds:
+UPDATE section SET start_item = ?, end_item = ?, start_position = ?, end_position = ? WHERE script_id = ? AND id = ?;
+
+deleteSection:
+DELETE FROM section WHERE script_id = ? AND id = ?;

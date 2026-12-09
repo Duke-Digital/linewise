@@ -1,0 +1,68 @@
+-- One imported or created script.
+CREATE TABLE script (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    format TEXT NOT NULL,            -- ScriptFormat name: SCREENPLAY, PLAY, MUSICAL
+    language TEXT NOT NULL,          -- BCP 47 tag, for example en-US
+    source_file_name TEXT,
+    revision_number INTEGER NOT NULL DEFAULT 0,
+    package_script_id TEXT NOT NULL, -- random ID that travels with share packages (section 10)
+    archived INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL,     -- epoch milliseconds
+    updated_at INTEGER NOT NULL,
+    pinned INTEGER NOT NULL DEFAULT 0, -- kept at the top of the library (asked 2026-12-02)
+    cover_stamp INTEGER,              -- a chosen cover picture: when it was chosen, naming its file; null: generated
+    opened_at INTEGER,                -- last opened on this phone (epoch ms); null: never
+    cover_crop TEXT                   -- which part of the cover picture shows: CoverCrop.encode(); null: centred
+);
+
+CREATE INDEX script_updated ON script(archived, updated_at DESC);
+
+selectById:
+SELECT * FROM script WHERE id = ?;
+
+selectByPackageId:
+SELECT * FROM script WHERE package_script_id = ? ORDER BY updated_at DESC;
+
+insert:
+INSERT INTO script(id, title, format, language, source_file_name, revision_number, package_script_id, archived, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?);
+
+setArchived:
+UPDATE script SET archived = ?, updated_at = ? WHERE id = ?;
+
+-- Removes the script and, through foreign keys, everything that belongs to it.
+deleteById:
+DELETE FROM script WHERE id = ?;
+
+setPinned:
+UPDATE script SET pinned = ? WHERE id = ?;
+
+setOpened:
+UPDATE script SET opened_at = ? WHERE id = ?;
+
+setCoverStamp:
+UPDATE script SET cover_stamp = ? WHERE id = ?;
+
+selectCoverStamp:
+SELECT cover_stamp FROM script WHERE id = ?;
+
+-- Every chosen cover still in use, so files left by a removed or replaced picture can be cleared.
+selectCoverStamps:
+SELECT id, cover_stamp FROM script WHERE cover_stamp IS NOT NULL;
+
+rename:
+UPDATE script SET title = ?, updated_at = ? WHERE id = ?;
+
+setRevisionNumber:
+UPDATE script SET revision_number = ? WHERE id = ?;
+
+selectAllIds:
+SELECT id FROM script;
+
+-- Which part of the cover picture shows (2026-12-05).
+setCoverCrop:
+UPDATE script SET cover_crop = ? WHERE id = ?;
+
+selectCover:
+SELECT cover_stamp, cover_crop FROM script WHERE id = ?;

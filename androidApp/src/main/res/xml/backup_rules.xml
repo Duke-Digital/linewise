@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and lower. Back up the database and chosen cover pictures; skip regenerable audio
+     caches, the downloaded voices and the kept PDFs (they can be large; a Linewise backup file can carry them). -->
+<full-backup-content>
+    <include domain="database" path="linewise.db" />
+    <include domain="file" path="covers/" />
+</full-backup-content>

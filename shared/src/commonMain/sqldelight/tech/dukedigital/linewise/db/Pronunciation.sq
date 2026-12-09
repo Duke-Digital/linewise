@@ -1,0 +1,17 @@
+-- Per-script pronunciation list for the natural voices: a word as written and how to say it.
+-- One entry per word whatever its case ("Jekyll" and "JEKYLL" are the same word).
+CREATE TABLE pronunciation (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    word TEXT NOT NULL COLLATE NOCASE,
+    respelling TEXT NOT NULL,
+    PRIMARY KEY (script_id, word)
+);
+
+selectForScript:
+SELECT word, respelling FROM pronunciation WHERE script_id = ? ORDER BY word COLLATE NOCASE;
+
+upsert:
+INSERT OR REPLACE INTO pronunciation(script_id, word, respelling) VALUES (?, ?, ?);
+
+remove:
+DELETE FROM pronunciation WHERE script_id = ? AND word = ?;

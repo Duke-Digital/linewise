@@ -1,0 +1,11 @@
+-- Schema 15: revision history. Existing scripts start their history at their next import,
+-- package update or rollback, with the script as it was then recorded first.
+CREATE TABLE revision (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    number INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    source TEXT NOT NULL,
+    detail TEXT NOT NULL,
+    snapshot BLOB NOT NULL,
+    PRIMARY KEY (script_id, number)
+);

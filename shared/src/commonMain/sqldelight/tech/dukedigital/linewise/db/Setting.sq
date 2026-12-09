@@ -1,0 +1,11 @@
+-- App-wide key/value settings (theme and similar). Never shared or exported in packages.
+CREATE TABLE setting (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+selectAll:
+SELECT * FROM setting;
+
+upsert:
+INSERT OR REPLACE INTO setting(key, value) VALUES (?, ?);

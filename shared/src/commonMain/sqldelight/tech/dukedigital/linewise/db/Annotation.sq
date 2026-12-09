@@ -1,0 +1,39 @@
+-- The user's notes and highlights on items. Keyed by item ID, never position,
+-- so they stay with their line through edits and re-imports. A note or highlight whose item is gone is kept and
+-- listed, so nothing the user wrote disappears silently.
+
+CREATE TABLE note (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    item_id TEXT NOT NULL,
+    text TEXT NOT NULL,
+    updated_at INTEGER NOT NULL,     -- epoch milliseconds
+    PRIMARY KEY (script_id, item_id)
+);
+
+CREATE TABLE highlight (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    item_id TEXT NOT NULL,
+    start INTEGER NOT NULL,          -- character range of the item's text
+    end INTEGER NOT NULL,
+    color TEXT NOT NULL,             -- HighlightColor name
+    quote TEXT NOT NULL,             -- the text highlighted, to find it again if the line's wording changes
+    PRIMARY KEY (script_id, item_id, start)
+);
+
+selectNotes:
+SELECT item_id, text, updated_at FROM note WHERE script_id = ?;
+
+upsertNote:
+INSERT OR REPLACE INTO note(script_id, item_id, text, updated_at) VALUES (?, ?, ?, ?);
+
+deleteNote:
+DELETE FROM note WHERE script_id = ? AND item_id = ?;
+
+selectHighlights:
+SELECT item_id, start, end, color, quote FROM highlight WHERE script_id = ? ORDER BY item_id, start;
+
+insertHighlight:
+INSERT OR REPLACE INTO highlight(script_id, item_id, start, end, color, quote) VALUES (?, ?, ?, ?, ?, ?);
+
+deleteHighlightsOf:
+DELETE FROM highlight WHERE script_id = ? AND item_id = ?;

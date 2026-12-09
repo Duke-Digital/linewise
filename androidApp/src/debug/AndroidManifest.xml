@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: the capture tool for OCR fixtures (tools/capture), and
+     checks run over adb (speech, TTS bench, voice model). Only the shell (adb) holds DUMP, so no app can trigger the
+     receivers. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Dropped by accident in 7936f64 (M5); restored 2026-12-02 for the ML Kit traffic check. -->
+        <activity
+            android:name=".CaptureActivity"
+            android:exported="true"
+            android:label="Linewise capture"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <receiver
+            android:name=".SpeechCheckReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="tech.dukedigital.linewise.SPEECH_CHECK" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".TtsBenchReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="tech.dukedigital.linewise.TTS_BENCH" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".ModelDebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="tech.dukedigital.linewise.MODEL" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".CarCheckReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="tech.dukedigital.linewise.CAR_CHECK" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

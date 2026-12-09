@@ -1,0 +1,7 @@
+-- Practice days (the practice streak): how many of the user's lines they ran each day, per script.
+CREATE TABLE practice_day (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    day INTEGER NOT NULL,
+    lines INTEGER NOT NULL,
+    PRIMARY KEY (script_id, day)
+);

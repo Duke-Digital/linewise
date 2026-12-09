@@ -1,0 +1,20 @@
+---
+// System / Light / Dark. Radio buttons, so keyboard and screen readers work without script; public/js/site.js
+// applies the choice (with a circular reveal where the browser has view transitions) and remembers it.
+import Icon from './Icon.astro';
+const options = [
+  { value: 'system', label: 'Match system', icon: 'desktop_windows' },
+  { value: 'light', label: 'Light', icon: 'light_mode' },
+  { value: 'dark', label: 'Dark', icon: 'dark_mode' },
+] as const;
+---
+<fieldset class="theme-toggle" data-theme-toggle>
+  <legend class="visually-hidden">Theme</legend>
+  {options.map((o) => (
+    <label title={o.label}>
+      <input type="radio" name="theme" value={o.value} checked={o.value === 'system'} />
+      <Icon name={o.icon} size={18} />
+      <span class="visually-hidden">{o.label}</span>
+    </label>
+  ))}
+</fieldset>

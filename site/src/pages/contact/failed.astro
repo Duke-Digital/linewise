@@ -1,0 +1,7 @@
+---
+import Prose from '../../layouts/Prose.astro';
+import { CONTACT_EMAIL } from '../../site';
+---
+<Prose title="Message not sent" lede="Something went wrong and your message didn’t go through.">
+  <p>Please <a href="/contact">try again</a>, or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</Prose>

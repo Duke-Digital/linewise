@@ -1,0 +1,8 @@
+-- A phone voice for each character, kept apart from the natural voice: choosing a natural
+-- voice no longer loses the phone voice, which is used when natural voices are off or a line is not ready in time.
+-- Existing choices that are not natural voices move to the new column. And a gender the user states, for automatic
+-- natural voices.
+ALTER TABLE script_character ADD COLUMN phone_voice_id TEXT;
+ALTER TABLE script_character ADD COLUMN gender TEXT;
+UPDATE script_character SET phone_voice_id = voice_id, voice_id = NULL
+    WHERE voice_id IS NOT NULL AND voice_id NOT LIKE 'supertonic:%';

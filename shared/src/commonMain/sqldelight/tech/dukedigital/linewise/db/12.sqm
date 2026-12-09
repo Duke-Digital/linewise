@@ -1,0 +1,71 @@
+-- IDs unique within a script only: a shared package keeps its item, character, group and
+-- section IDs, so two copies of one script can be on the same phone. SQLite cannot change a primary key, so each
+-- table is rebuilt.
+CREATE TABLE script_character_new (
+    id TEXT NOT NULL,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    aliases TEXT NOT NULL,
+    description TEXT,
+    color INTEGER,
+    status TEXT NOT NULL,
+    is_mine INTEGER NOT NULL DEFAULT 0,
+    highlight INTEGER,
+    voice_id TEXT,
+    speed_offset REAL NOT NULL DEFAULT 0,
+    pitch_offset REAL NOT NULL DEFAULT 0,
+    phone_voice_id TEXT,
+    gender TEXT,
+    PRIMARY KEY (script_id, id)
+);
+INSERT INTO script_character_new SELECT id, script_id, position, name, aliases, description, color, status, is_mine,
+    highlight, voice_id, speed_offset, pitch_offset, phone_voice_id, gender FROM script_character;
+DROP INDEX script_character_script;
+DROP TABLE script_character;
+ALTER TABLE script_character_new RENAME TO script_character;
+CREATE INDEX script_character_script ON script_character(script_id, position);
+
+CREATE TABLE item_new (
+    id TEXT NOT NULL,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position REAL NOT NULL,
+    type TEXT NOT NULL,
+    payload TEXT NOT NULL,
+    PRIMARY KEY (script_id, id)
+);
+INSERT INTO item_new SELECT id, script_id, position, type, payload FROM item;
+DROP INDEX item_script;
+DROP TABLE item;
+ALTER TABLE item_new RENAME TO item;
+CREATE INDEX item_script ON item(script_id, position);
+
+CREATE TABLE script_group_new (
+    id TEXT NOT NULL,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    payload TEXT NOT NULL,
+    PRIMARY KEY (script_id, id)
+);
+INSERT INTO script_group_new SELECT id, script_id, position, payload FROM script_group;
+DROP INDEX script_group_script;
+DROP TABLE script_group;
+ALTER TABLE script_group_new RENAME TO script_group;
+CREATE INDEX script_group_script ON script_group(script_id, position);
+
+CREATE TABLE section_new (
+    id TEXT NOT NULL,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    start_item TEXT NOT NULL,
+    end_item TEXT NOT NULL,
+    start_position REAL NOT NULL,
+    end_position REAL NOT NULL,
+    PRIMARY KEY (script_id, id)
+);
+INSERT INTO section_new SELECT id, script_id, position, name, start_item, end_item, start_position, end_position FROM section;
+DROP INDEX section_script;
+DROP TABLE section;
+ALTER TABLE section_new RENAME TO section;
+CREATE INDEX section_script ON section(script_id, position);

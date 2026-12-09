@@ -1,0 +1,7 @@
+-- Schema 18: show dates: off book, opening night and closing, per script.
+CREATE TABLE show_date (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    day INTEGER NOT NULL,
+    PRIMARY KEY (script_id, kind)
+);

@@ -1,0 +1,13 @@
+-- Sections: named item ranges per script.
+CREATE TABLE section (
+    id TEXT NOT NULL PRIMARY KEY,
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    start_item TEXT NOT NULL,
+    end_item TEXT NOT NULL,
+    start_position REAL NOT NULL,
+    end_position REAL NOT NULL
+);
+
+CREATE INDEX section_script ON section(script_id, position);

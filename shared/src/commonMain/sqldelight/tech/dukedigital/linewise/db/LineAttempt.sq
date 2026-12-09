@@ -1,0 +1,25 @@
+-- Knowledge tracker: one row per attempt at one of the user's lines, heard by voice detection.
+-- Outcome names are LineOutcome values; heard is what voice detection made of the attempt (null before schema 9).
+-- Kept on the device only.
+
+CREATE TABLE line_attempt (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    item_id TEXT NOT NULL,
+    at INTEGER NOT NULL,
+    outcome TEXT NOT NULL,
+    heard TEXT
+);
+
+CREATE INDEX line_attempt_item ON line_attempt(script_id, item_id, at);
+
+insertAttempt:
+INSERT INTO line_attempt(script_id, item_id, at, outcome, heard) VALUES (?, ?, ?, ?, ?);
+
+selectForScript:
+SELECT item_id, at, outcome, heard FROM line_attempt WHERE script_id = ? ORDER BY item_id, at DESC;
+
+selectAll:
+SELECT script_id, item_id, at, outcome FROM line_attempt;
+
+deleteForScript:
+DELETE FROM line_attempt WHERE script_id = ?;

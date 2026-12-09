@@ -1,0 +1,18 @@
+-- Notes and highlights.
+CREATE TABLE note (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    item_id TEXT NOT NULL,
+    text TEXT NOT NULL,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (script_id, item_id)
+);
+
+CREATE TABLE highlight (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    item_id TEXT NOT NULL,
+    start INTEGER NOT NULL,
+    end INTEGER NOT NULL,
+    color TEXT NOT NULL,
+    quote TEXT NOT NULL,
+    PRIMARY KEY (script_id, item_id, start)
+);

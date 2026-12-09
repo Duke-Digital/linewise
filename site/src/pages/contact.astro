@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL } from '../site';
+const topics = ['A question', 'A script that imported badly', 'Something isn’t working', 'An idea', 'Privacy', 'Something else'];
+---
+<Base title="Contact" description="Questions, bug reports and ideas for Linewise.">
+  <div class="container page-head">
+    <p class="kicker">Contact</p>
+    <h1>Get in touch</h1>
+    <p class="lede">Questions, problems, ideas: we read everything, and you’ll get a reply by email.</p>
+  </div>
+  <div class="container contact-grid">
+    <form class="form" method="post" action="/api/contact" data-contact-form>
+      <div class="field-row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="topic">About</label>
+        <select id="topic" name="topic">{topics.map((t) => <option>{t}</option>)}</select>
+      </div>
+      <div class="field">
+        <label for="message">Message <span class="hint">For a problem, say what device you have and what you did.</span></label>
+        <textarea id="message" name="message" required minlength="10" maxlength="5000"></textarea>
+      </div>
+      <!-- Left empty by people; filled in by bots. -->
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="form-actions">
+        <button class="button" type="submit">Send message</button>
+        <p class="form-status" data-status role="status" tabindex="-1"></p>
+      </div>
+    </form>
+    <aside class="contact-aside">
+      <h2>Before you write</h2>
+      <p>The <a href="/faq">FAQ</a> and <a href="/docs">docs</a> answer most questions.</p>
+      <p><strong>Please don’t attach or paste your script.</strong> Scripts are usually copyrighted. If one imports badly, tell us the title, the publisher, and what went wrong.</p>
+      <p>Your message is used only to reply to you. Rather use email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </aside>
+  </div>
+</Base>

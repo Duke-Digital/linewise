@@ -1,0 +1,13 @@
+<!-- Status-bar icon: the launcher's "L as margin" mark (ic_launcher_monochrome), cropped to fill the small icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="54" android:viewportHeight="54">
+    <group android:translateX="-30" android:translateY="-24">
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M36,30a4,4 0,0 1,8 0v38h30a4,4 0,0 1,0 8H40a4,4 0,0 1,-4 -4z"/>
+        <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.5"
+            android:pathData="M52.5,44h17a2.5,2.5 0,0 1,0 5h-17a2.5,2.5 0,0 1,0 -5z"/>
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M52.5,55h11a2.5,2.5 0,0 1,0 5h-11a2.5,2.5 0,0 1,0 -5z"/>
+    </group>
+</vector>

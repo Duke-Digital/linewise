@@ -1,0 +1,9 @@
+Supertonic 3 text-to-speech model, as packaged for sherpa-onnx (int8), redistributed unchanged for the Linewise app.
+
+Model weights: Copyright Supertone Inc., licensed under the BigScience Open RAIL-M License (LICENSE-weights).
+The use-based restrictions in its Attachment A apply to every use of the model, including through Linewise.
+Code and configuration: MIT License (LICENSE-code).
+
+Sources:
+  https://huggingface.co/Supertone/supertonic-3
+  https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models

@@ -1,0 +1,16 @@
+---
+// A text page: title block, then long-form content at a comfortable measure.
+import Base from './Base.astro';
+interface Props { title: string; description?: string; kicker?: string; lede?: string }
+const { title, description, kicker, lede } = Astro.props;
+---
+<Base title={title} description={description ?? lede}>
+  <div class="container page-head">
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+  </div>
+  <div class="container">
+    <article class="prose"><slot /></article>
+  </div>
+</Base>

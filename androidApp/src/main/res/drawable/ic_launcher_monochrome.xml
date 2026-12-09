@@ -1,0 +1,11 @@
+<!-- Themed-icon layer of "L as margin"; the system tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF000000"
+        android:pathData="M36,30a4,4 0,0 1,8 0v38h30a4,4 0,0 1,0 8H40a4,4 0,0 1,-4 -4z"/>
+    <path android:fillColor="#80000000"
+        android:pathData="M52.5,44h17a2.5,2.5 0,0 1,0 5h-17a2.5,2.5 0,0 1,0 -5z"/>
+    <path android:fillColor="#FF000000"
+        android:pathData="M52.5,55h11a2.5,2.5 0,0 1,0 5h-11a2.5,2.5 0,0 1,0 -5z"/>
+</vector>

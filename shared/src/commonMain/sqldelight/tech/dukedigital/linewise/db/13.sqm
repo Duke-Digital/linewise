@@ -1,0 +1,2 @@
+-- Pinned scripts stay at the top of the library (asked 2026-12-02).
+ALTER TABLE script ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0;

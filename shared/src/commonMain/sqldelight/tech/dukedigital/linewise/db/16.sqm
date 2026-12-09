@@ -1,0 +1,4 @@
+-- Schema 17: when the script was last opened (2026-12-03), for the library's "Last opened" order, which until now used
+-- updated_at (last edited) and so ignored opening. Existing scripts start from their last edit. Never shared in packages.
+ALTER TABLE script ADD COLUMN opened_at INTEGER;
+UPDATE script SET opened_at = updated_at;

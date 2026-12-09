@@ -1,0 +1,9 @@
+---
+// A Material Symbols Rounded icon (src/icons.json, from scripts/icons.mjs). Decorative unless `label` is given.
+import icons from '../icons.json';
+interface Props { name: keyof typeof icons; label?: string; size?: number; class?: string }
+const { name, label, size = 24, class: cls } = Astro.props;
+---
+<svg class:list={['icon', cls]} viewBox="0 -960 960 960" width={size} height={size}
+  aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label}
+  fill="currentColor" focusable="false"><path d={icons[name]} /></svg>

@@ -1,0 +1,30 @@
+-- Revision history. A revision is recorded when a script arrives or changes as
+-- a whole: the first import, each re-import, each package added or update accepted, and each rollback. The snapshot is
+-- the script's items, cast and groups (zipped JSON) for rolling back; notes, highlights and progress are keyed by item
+-- ID and are not in it, so they come back with their lines.
+
+CREATE TABLE revision (
+    script_id TEXT NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    number INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,     -- epoch milliseconds
+    source TEXT NOT NULL,            -- RevisionSource name
+    detail TEXT NOT NULL,            -- the file name, the sender, or the revision rolled back to
+    snapshot BLOB NOT NULL,
+    PRIMARY KEY (script_id, number)
+);
+
+selectRevisions:
+SELECT script_id, number, created_at, source, detail, length(snapshot) AS size FROM revision
+WHERE script_id = ? ORDER BY number DESC;
+
+selectSnapshot:
+SELECT snapshot FROM revision WHERE script_id = ? AND number = ?;
+
+lastNumber:
+SELECT MAX(number) AS last FROM revision WHERE script_id = ?;
+
+insertRevision:
+INSERT OR REPLACE INTO revision(script_id, number, created_at, source, detail, snapshot) VALUES (?, ?, ?, ?, ?, ?);
+
+deleteRevisions:
+DELETE FROM revision WHERE script_id = ?;

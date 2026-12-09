@@ -1,0 +1,58 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { appLicence } from '../lib/markdown';
+
+// The same list as the app's About screen (shared/.../ui/about/AboutScreen.kt).
+const parts = [
+  ['sherpa-onnx', 'On-device speech recognition and voices', 'Apache License 2.0'],
+  ['Zipformer (k2-fsa)', 'The speech recognition model', 'Apache License 2.0'],
+  ['ML Kit text recognition', 'Reading scanned pages, on the device', 'ML Kit Terms of Service'],
+  ['PdfBox-Android', 'Reading PDFs', 'Apache License 2.0'],
+  ['Kotlin, kotlinx, Compose Multiplatform, AndroidX, Media3', 'Language, interface and audio playback', 'Apache License 2.0'],
+  ['SQLDelight', 'The database', 'Apache License 2.0'],
+  ['MaterialKolor', 'Colour themes', 'MIT licence'],
+];
+const texts = [
+  ['Open RAIL-M licence (the voice model)', 'supertonic-weights.txt'],
+  ['MIT licence (voice code and configuration)', 'supertonic-code.txt'],
+  ['Notice (natural voices)', 'supertonic-notice.txt'],
+  ['MIT licence (MaterialKolor)', 'materialkolor-mit.txt'],
+  ['Apache License 2.0', 'apache-2.0.txt'],
+].map(([title, file]) => ({ title, text: appLicence(file) }));
+---
+<Prose title="Licences" kicker="Linewise" lede="Linewise is free software, and it’s built on the work of others. Here is what it uses, and under what terms.">
+  <h2>Linewise</h2>
+  <p>Copyright 2026 Duke Digital. Linewise is licensed under the Apache License 2.0.</p>
+
+  <h2>Natural voices</h2>
+  <p>The natural voices are Supertonic 3 by Supertone Inc., as packaged by the sherpa-onnx project. The model is licensed under the BigScience Open RAIL-M licence, and its code and configuration under the MIT licence.</p>
+  <p>The Open RAIL-M licence applies to everyone who uses the voices, through Linewise or otherwise. Among other things, you may not use them:</p>
+  <ul>
+    <li>in any way that breaks the law;</li>
+    <li>to impersonate anyone without their consent;</li>
+    <li>to pass off what they say as not machine-generated, when you share it;</li>
+    <li>to spread false information meant to harm others;</li>
+    <li>to defame, disparage or harass anyone;</li>
+    <li>to exploit or harm minors in any way.</li>
+  </ul>
+  <p>The full list of restrictions is in Attachment A of the licence, below.</p>
+
+  <h2>Made with</h2>
+  <table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Licence</th></tr></thead>
+    <tbody>{parts.map(([name, what, lic]) => <tr><td>{name}</td><td>{what}</td><td>{lic}</td></tr>)}</tbody>
+  </table>
+
+  <h2>This website</h2>
+  <p>Set in Newsreader and Atkinson Hyperlegible Next, both under the SIL Open Font License 1.1, served from this site. Icons are Material Symbols, under the Apache License 2.0.</p>
+
+  <h2>Full texts</h2>
+  <div class="faq licence-texts">
+    {texts.map((t) => (
+      <details>
+        <summary>{t.title}</summary>
+        <pre class="licence">{t.text}</pre>
+      </details>
+    ))}
+  </div>
+</Prose>

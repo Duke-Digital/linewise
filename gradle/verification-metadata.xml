@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pins the artifacts that do not come from Maven Central or Google's repository (the speech
+     model for voice detection). Everything else is trusted as before. When updating sherpa-onnx, replace the
+     version and the hashes here with those of the new release files. -->
+<verification-metadata xmlns="https://schema.gradle.org/dependency-verification"
+                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                       xsi:schemaLocation="https://schema.gradle.org/dependency-verification https://schema.gradle.org/dependency-verification/dependency-verification-1.3.xsd">
+   <configuration>
+      <verify-metadata>true</verify-metadata>
+      <verify-signatures>false</verify-signatures>
+      <trusted-artifacts>
+         <trust group="^(?!com[.]k2fsa[.]sherpa-onnx$).*$" regex="true"/>
+      </trusted-artifacts>
+   </configuration>
+   <components>
+      <component group="com.k2fsa.sherpa-onnx" name="sherpa-onnx-static-link-onnxruntime" version="2.0.3">
+         <artifact name="sherpa-onnx-static-link-onnxruntime-2.0.3.aar">
+            <sha256 value="7744a3a8f08f017d59c2d8ed8d9b700345561f5abe9f4e06dc6eaef3a0b977b4" origin="GitHub release v2.0.3, 2026-11-30"/>
+         </artifact>
+      </component>
+      <component group="com.k2fsa.sherpa-onnx" name="sherpa-onnx-jvm" version="2.0.3">
+         <artifact name="sherpa-onnx-jvm-2.0.3.jar">
+            <sha256 value="ad69b6a54462ba3671782617b11d35975c8d6b7c84ae11765e3a06dd0c56c0e5" origin="GitHub release v2.0.3, 2026-11-30"/>
+         </artifact>
+      </component>
+      <component group="com.k2fsa.sherpa-onnx" name="sherpa-onnx-native-lib-linux-x64" version="2.0.3">
+         <artifact name="sherpa-onnx-native-lib-linux-x64-2.0.3.jar">
+            <sha256 value="42330fbcfe4f771386545397ebf8a8dd2176ff913a254331226c01ad87982e17" origin="GitHub release v2.0.3, 2026-11-30"/>
+         </artifact>
+      </component>
+   </components>
+</verification-metadata>
