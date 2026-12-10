@@ -147,8 +147,12 @@ class ImportService : Service() {
 
     companion object {
         private const val CHANNEL = "imports"
-        private const val ID_PROGRESS = 1001
-        private const val ID_RESULT = 1002
+        /**
+         * Not 1001: that is Media3's media notification (RehearsalService). Sharing it let the rehearsal's foreground
+         * service take over the import's progress notification, which then stayed after the import ended.
+         */
+        private const val ID_PROGRESS = 1301
+        private const val ID_RESULT = 1302
         /** Gap between progress updates: under Android's rate limit, still often enough to look live. */
         private const val UPDATE_GAP_MS = 400L
         private const val ACTION_CANCEL = "tech.dukedigital.linewise.action.CANCEL_IMPORT"

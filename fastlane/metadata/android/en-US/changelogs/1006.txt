@@ -1,0 +1,1 @@
+Fixed: the "Importing" notification could stay after an import finished, if a rehearsal was open at the time.

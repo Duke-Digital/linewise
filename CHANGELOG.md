@@ -4,6 +4,10 @@ What changed in each release of Linewise, newest first. The release workflow pub
 version as that release's notes (`tools/release/notes.sh`), and refuses to publish without one: add the section,
 commit it, then tag. Headings are `## <version>`, optionally followed by a date.
 
+## 1.0.1 (2026-12-09)
+
+- Fixed: the "Importing" notification could stay after an import finished, if a rehearsal was open at the time.
+
 ## 1.0.0 (2026-12-09)
 
 The first public release. Linewise reads your scene partners' lines aloud and listens for yours, and everything
